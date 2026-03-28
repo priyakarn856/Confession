@@ -1,0 +1,744 @@
+/* ============================================================ */
+/* FULLSCREEN MEDIA VIEWER - PROFESSIONAL STYLE */
+/* ============================================================ */
+
+.fullscreen-media-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.fullscreen-media-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 2001;
+  padding: 40px 20px 20px 20px;
+  overflow-y: auto;
+}
+
+.fullscreen-media-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  width: 100%;
+  max-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+.fullscreen-media-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  min-height: 300px;
+  overflow: auto;
+}
+
+.fullscreen-media-element {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.fullscreen-media-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2002;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.fullscreen-media-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+/* ============================================================ */
+/* CONFESSION MEDIA - CLICKABLE */
+/* ============================================================ */
+.confession-media-clickable {
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+  position: relative;
+}
+
+.confession-media-clickable:hover {
+  transform: scale(1.02);
+  filter: brightness(1.08);
+}
+
+/* ============================================================ */
+/* TEXTAREA - NO SCROLLING */
+/* ============================================================ */
+.textarea-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-textarea-auto {
+  min-height: 48px !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  resize: none !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+}
+
+.textarea-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.textarea-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.textarea-action-btn:hover:not(:disabled) {
+  background: rgba(124, 28, 62, 0.1);
+  transform: scale(1.15);
+}
+
+.textarea-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================ */
+/* GIF PICKER - DROPDOWN VERSION */
+/* ============================================================ */
+.gif-picker-wrapper {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.gif-picker-btn {
+  background: rgba(124, 28, 62, 0.08);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 22px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  height: 50px;
+  white-space: nowrap;
+}
+
+.gif-picker-btn:hover:not(:disabled) {
+  background: rgba(124, 28, 62, 0.15);
+  border-color: var(--wine);
+  transform: scale(1.05);
+}
+
+/* ============================================================ */
+/* GIF PICKER MODAL - DRAGGABLE */
+/* ============================================================ */
+.gif-picker-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
+  z-index: 1500;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.gif-picker-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  width: 420px;
+  height: 480px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.3);
+  z-index: 1500;
+  animation: slideDown 0.3s ease-in-out;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.gif-picker-modal.dragging {
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+}
+
+.gif-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: move;
+  background: linear-gradient(135deg, rgba(124, 28, 62, 0.05), rgba(224, 92, 138, 0.05));
+  border-radius: 16px 16px 0 0;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.gif-picker-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+.gif-picker-close-btn {
+  background: rgba(124, 28, 62, 0.1);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 18px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  padding: 0;
+  font-weight: bold;
+}
+
+.gif-picker-close-btn:hover {
+  background: rgba(124, 28, 62, 0.2);
+  color: var(--wine);
+  transform: rotate(90deg);
+}
+
+.gif-picker-dropdown {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gif-picker-search {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.gif-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.gif-search-input:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(124, 28, 62, 0.1);
+}
+
+.gif-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.gif-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar for GIF picker grid */
+.gif-picker-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gif-picker-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gif-picker-grid::-webkit-scrollbar-thumb {
+  background: rgba(124, 28, 62, 0.3);
+  border-radius: 3px;
+}
+
+.gif-picker-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--wine);
+}
+
+.gif-picker-item {
+  position: relative;
+  background: var(--input-bg);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s;
+  aspect-ratio: 1;
+  padding: 0;
+  width: 100%;
+}
+
+.gif-picker-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gif-picker-item:hover {
+  transform: scale(1.08);
+  border-color: var(--wine);
+  box-shadow: 0 3px 10px rgba(124, 28, 62, 0.2);
+}
+
+.gif-picker-item.selected {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px var(--wine);
+}
+
+.gif-picker-item.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(124, 28, 62, 0.9);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(124, 28, 62, 0.3);
+}
+
+.gif-picker-error {
+  padding: 12px 16px;
+  background: rgba(124, 28, 62, 0.1);
+  color: var(--wine);
+  font-size: 12px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================ */
+/* SELECTED GIFS DISPLAY */
+/* ============================================================ */
+.selected-gifs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(124, 28, 62, 0.02);
+  flex-shrink: 0;
+}
+
+.selected-gifs-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 4px;
+}
+
+.selected-gifs-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.selected-gifs-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.selected-gifs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.selected-gifs-scroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 28, 62, 0.3);
+  border-radius: 2px;
+}
+
+.selected-gifs-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--wine);
+}
+
+.selected-gif-item {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--wine);
+  box-shadow: 0 2px 8px rgba(124, 28, 62, 0.2);
+  animation: slideUp 0.2s ease-in-out;
+}
+
+.selected-gif-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.selected-gif-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: all 0.2s;
+  padding: 0;
+  z-index: 10;
+}
+
+.selected-gif-remove:hover {
+  background: rgba(124, 28, 62, 0.9);
+  transform: scale(1.15);
+}
+
+.gif-picker-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.gif-picker-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ============================================================ */
+/* MEDIA PREVIEW GRID */
+/* ============================================================ */
+.media-previews-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  padding: 16px 0;
+  margin-top: 8px;
+}
+
+.media-preview-item {
+  position: relative;
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: slideUp 0.2s ease-in-out;
+  transition: all 0.2s;
+}
+
+.media-preview-item img,
+.media-preview-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-preview-item:hover {
+  border-color: var(--wine);
+  box-shadow: 0 4px 12px rgba(124, 28, 62, 0.15);
+}
+
+.media-remove-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  border: none;
+  padding: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.media-remove-icon:hover {
+  background: rgba(124, 28, 62, 0.9);
+  transform: scale(1.1);
+}
+
+.media-remove-icon:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================ */
+/* ANIMATIONS */
+/* ============================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================ */
+/* MEDIA UPLOAD AREA - LAYOUT WITH GIF PICKER */
+/* ============================================================ */
+.media-upload-area {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.media-upload-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.media-upload-label {
+  display: block;
+  cursor: pointer;
+}
+
+/* ============================================================ */
+/* RESPONSIVE DESIGN */
+/* ============================================================ */
+@media (max-width: 768px) {
+  .fullscreen-media-wrapper {
+    padding: 30px 12px 12px 12px;
+  }
+
+  .fullscreen-media-card {
+    max-height: calc(100vh - 60px);
+    max-width: 95vw;
+  }
+
+  .fullscreen-media-close {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    top: 8px;
+    right: 8px;
+  }
+
+  .gif-picker-dropdown {
+    width: 95vw;
+    max-height: 500px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .gif-picker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .media-previews-container {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+  }
+
+  .media-preview-item {
+    min-width: 80px;
+  }
+
+  .textarea-actions {
+    gap: 8px;
+  }
+
+  .textarea-action-btn {
+    font-size: 20px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fullscreen-media-wrapper {
+    padding: 20px 8px 8px 8px;
+  }
+
+  .fullscreen-media-card {
+    max-height: calc(100vh - 40px);
+    border-radius: 12px;
+  }
+
+  .fullscreen-media-close {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    top: 6px;
+    right: 6px;
+  }
+
+  .gif-picker-dropdown {
+    width: 98vw;
+    max-height: 450px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .gif-picker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .media-previews-container {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 8px;
+  }
+
+  .gif-picker-search {
+    padding: 12px;
+  }
+
+  .gif-search-input {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .gif-picker-item {
+    aspect-ratio: 1;
+  }
+
+  .media-remove-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    top: 4px;
+    right: 4px;
+  }
+}

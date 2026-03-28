@@ -1,0 +1,8 @@
+/** @type {import('ts-node').CompilerOptions} */
+{
+  "ts-node": {
+    "compilerOptions": {
+      "module": "commonjs"
+    }
+  }
+}
