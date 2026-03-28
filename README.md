@@ -381,5 +381,4 @@ MIT
 ---
 
 Built with ❤️ for sharing confessions anonymously.
-#   C o n f e s s i o n  
- 
+#
